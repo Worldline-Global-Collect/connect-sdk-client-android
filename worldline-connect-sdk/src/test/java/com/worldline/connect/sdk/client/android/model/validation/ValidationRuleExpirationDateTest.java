@@ -10,6 +10,7 @@ import java.text.ParseException;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.Locale;
 
 import static junit.framework.Assert.assertFalse;
 import static junit.framework.TestCase.assertTrue;
@@ -25,6 +26,7 @@ public class ValidationRuleExpirationDateTest {
     private final Date simulatedNowOnEdge = new GregorianCalendar(2018, 0, 1, 0, 0, 0).getTime();
     private final Date getSimulatedFutureLimitOnEdge = new GregorianCalendar(2033, 11, 1, 0, 0, 0).getTime();
 
+    private final Locale defaultLocale = Locale.ROOT;
 
     @Test
     public void testObtainDateNormal() throws ParseException {
@@ -43,6 +45,20 @@ public class ValidationRuleExpirationDateTest {
         Date testEnteredDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0421");
 
         assertTrue(testValidationRule.validateDateIsBetween(simulatedNow, simulatedFutureLimit, testEnteredDate));
+    }
+
+    @Test
+    public void testInvalidWhitespace() throws ParseException {
+        Date testEnteredDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("04 21");
+
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, simulatedFutureLimit, testEnteredDate));
+    }
+
+    @Test
+    public void testInvalidSpecialCharacters() throws ParseException {
+        Date testEnteredDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("04-21");
+
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, simulatedFutureLimit, testEnteredDate));
     }
 
     @Test
@@ -122,5 +138,131 @@ public class ValidationRuleExpirationDateTest {
     public void testInValidOnEdgeUpper() throws ParseException {
         Date testEnteredDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0134");
         assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testEnteredDate));
+    }
+
+    @Test
+    public void testBuddhistCalendar() throws ParseException {
+        Locale thaiLocale = new Locale("th", "TH");
+        Locale.setDefault(thaiLocale);
+
+        // Valid date
+        Date testValidDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0421");
+        assertTrue(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testValidDate));
+
+        // Invalid date - past
+        Date testInvalidPastDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0817");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidPastDate));
+
+        // Invalid date - future
+        Date testInvalidFutureDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0134");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidFutureDate));
+
+        // Reset Locale to default
+        Locale.setDefault(defaultLocale);
+    }
+
+    @Test
+    public void testIslamicCalendar() throws ParseException {
+        Locale islamicLocale = new Locale("ar", "SA");
+        Locale.setDefault(islamicLocale);
+
+        // Valid date
+        Date testValidDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0421");
+        assertTrue(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testValidDate));
+
+        // Invalid date - past
+        Date testInvalidPastDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0817");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidPastDate));
+
+        // Invalid date - future
+        Date testInvalidFutureDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0134");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidFutureDate));
+
+        // Reset Locale to default
+        Locale.setDefault(defaultLocale);
+    }
+
+    @Test
+    public void testJapaneseCalendar() throws ParseException {
+        Locale japaneseLocale = new Locale("ja", "JP");
+        Locale.setDefault(japaneseLocale);
+
+        // Valid date
+        Date testValidDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0421");
+        assertTrue(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testValidDate));
+
+        // Invalid date - past
+        Date testInvalidPastDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0817");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidPastDate));
+
+        // Invalid date - future
+        Date testInvalidFutureDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0134");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidFutureDate));
+
+        // Reset Locale to default
+        Locale.setDefault(defaultLocale);
+    }
+
+    @Test
+    public void testHebrewCalendar() throws ParseException {
+        Locale hebrewLocale = new Locale("iw", "IL");
+        Locale.setDefault(hebrewLocale);
+
+        // Valid date
+        Date testValidDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0421");
+        assertTrue(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testValidDate));
+
+        // Invalid date - past
+        Date testInvalidPastDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0817");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidPastDate));
+
+        // Invalid date - future
+        Date testInvalidFutureDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0134");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidFutureDate));
+
+        // Reset Locale to default
+        Locale.setDefault(defaultLocale);
+    }
+
+    @Test
+    public void testPersianCalendar() throws ParseException {
+        Locale persianLocale = new Locale("fa", "IR");
+        Locale.setDefault(persianLocale);
+
+        // Valid date
+        Date testValidDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0421");
+        assertTrue(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testValidDate));
+
+        // Invalid date - past
+        Date testInvalidPastDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0817");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidPastDate));
+
+        // Invalid date - future
+        Date testInvalidFutureDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0134");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidFutureDate));
+
+        // Reset Locale to default
+        Locale.setDefault(defaultLocale);
+    }
+
+    @Test
+    public void testChineseCalendar() throws ParseException {
+        Locale chineseLocale = new Locale("zh", "CN");
+        Locale.setDefault(chineseLocale);
+
+        // Valid date
+        Date testValidDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0421");
+        assertTrue(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testValidDate));
+
+        // Invalid date - past
+        Date testInvalidPastDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0817");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidPastDate));
+
+        // Invalid date - future
+        Date testInvalidFutureDate = testValidationRule.obtainEnteredDateFromUnmaskedValue("0134");
+        assertFalse(testValidationRule.validateDateIsBetween(simulatedNow, getSimulatedFutureLimitOnEdge, testInvalidFutureDate));
+
+        // Reset Locale to default
+        Locale.setDefault(defaultLocale);
     }
 }
