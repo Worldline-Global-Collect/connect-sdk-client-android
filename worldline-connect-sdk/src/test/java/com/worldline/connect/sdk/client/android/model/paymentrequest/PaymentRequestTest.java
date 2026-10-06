@@ -4,23 +4,23 @@
 
 package com.worldline.connect.sdk.client.android.model.paymentrequest;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.worldline.connect.sdk.client.android.model.accountonfile.AccountOnFile;
 import com.worldline.connect.sdk.client.android.model.paymentproduct.PaymentProduct;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import com.worldline.connect.sdk.client.android.helper.GsonHelper;
-import static org.junit.Assert.*;
 
 /**
  * Junit Testclass which tests PaymentRequest
  */
-@RunWith(MockitoJUnitRunner.class)
 public class PaymentRequestTest {
 
     private final PaymentProduct paymentProductVisa =  GsonHelper.fromResourceJson("paymentProductVisa.json", PaymentProduct.class);
@@ -232,11 +232,11 @@ public class PaymentRequestTest {
         setValuesInRequest(allValidValuesVisa, validVisaValuesRequest);
         validVisaValuesRequest.setPaymentProduct(paymentProductVisa);
 
-        assertEquals(validVisaValuesRequest.getValue("cardNumber"), "4012000033330026");
+        assertEquals("4012000033330026", validVisaValuesRequest.getValue("cardNumber"));
 
         String maskedCardNumber = validVisaValuesRequest.getMaskedValue("cardNumber");
 
-        assertEquals(maskedCardNumber, "4012 0000 3333 0026 ");
+        assertEquals("4012 0000 3333 0026 ", maskedCardNumber);
     }
 
     @Test
@@ -247,9 +247,9 @@ public class PaymentRequestTest {
         validVisaValuesRequest.setValue("expiryDate", "1240");
         validVisaValuesRequest.setValue("cvv", "123");
 
-        assertEquals(validVisaValuesRequest.getValue("cardNumber"), "4012 0000 3333 0026");
+        assertEquals("4012 0000 3333 0026", validVisaValuesRequest.getValue("cardNumber"));
         String unmaskedCardNumber = validVisaValuesRequest.getUnmaskedValue("cardNumber");
 
-        assertEquals(unmaskedCardNumber, "4012000033330026");
+        assertEquals("4012000033330026", unmaskedCardNumber);
     }
 }

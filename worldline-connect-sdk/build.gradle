@@ -5,38 +5,56 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias libs.plugins.android.library
-    alias libs.plugins.jetbrains.kotlin.android
     alias libs.plugins.signing
     alias libs.plugins.maven.publish
     alias libs.plugins.sonarqube
+    alias libs.plugins.robolectric.extension
 }
 
 android {
     namespace 'com.worldine.connect.sdk.client.android.sdk'
 
     defaultConfig {
-        minSdkVersion 21
+        minSdkVersion 23
         compileSdk = 36
         targetSdkVersion 36
         versionCode 1
-        versionName "7.0.5"
+        versionName "8.0.0"
         consumerProguardFiles 'consumer-rules.pro'
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
 
     kotlin {
         compilerOptions {
-            jvmTarget = JvmTarget.JVM_17
+            jvmTarget = JvmTarget.JVM_21
         }
     }
 
     lint {
         abortOnError false
         lintConfig file('lint.xml')
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+            // The args below are mandatory for Robolectric to work with Java 17 and higher, see https://robolectric.org/getting-started/
+            jvmArgs += [
+                    "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                    "--add-opens=java.base/java.util=ALL-UNNAMED",
+                    "--add-opens=java.base/java.io=ALL-UNNAMED",
+                    "--add-opens=java.base/java.net=ALL-UNNAMED",
+                    "--add-opens=java.base/java.security=ALL-UNNAMED",
+                    "--add-opens=java.base/java.text=ALL-UNNAMED",
+                    "--add-opens=java.base/jdk.internal.access=ALL-UNNAMED",
+                    "--add-opens=java.desktop/java.awt.font=ALL-UNNAMED",
+                    "--add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+            ]
+        }
     }
 
     buildTypes {
@@ -59,8 +77,7 @@ dependencies {
     //noinspection GradleDependency
     implementation libs.commons.lang3
 
-    testImplementation libs.junit
-    testImplementation libs.mockito.core
+    testImplementation libs.junit.jupiter
     testImplementation libs.robolectric
     testImplementation libs.test.core
 

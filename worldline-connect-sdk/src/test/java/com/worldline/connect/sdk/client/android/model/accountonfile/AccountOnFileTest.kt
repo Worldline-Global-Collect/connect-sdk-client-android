@@ -2,17 +2,14 @@ package com.worldline.connect.sdk.client.android.model.accountonfile
 
 import com.worldline.connect.sdk.client.android.model.accountonfile.attributes.KeyValuePair
 import com.worldline.connect.sdk.client.android.helper.GsonHelper
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
-import org.junit.Test
-import org.junit.runner.RunWith
-import org.mockito.junit.MockitoJUnitRunner
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
 
 /**
  * Junit Testclass which tests account on file keyvaluepairs and masking
  */
-@RunWith(MockitoJUnitRunner::class)
 class AccountOnFileTest {
     private val accountOnFile: AccountOnFile = GsonHelper.fromResourceJson(
         "accountOnFileVisa.json",

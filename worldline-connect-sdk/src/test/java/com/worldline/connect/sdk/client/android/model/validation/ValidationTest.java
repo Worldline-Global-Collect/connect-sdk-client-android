@@ -4,27 +4,25 @@
 
 package com.worldline.connect.sdk.client.android.model.validation;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.worldline.connect.sdk.client.android.model.paymentrequest.PaymentRequest;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 /**
  * Junit Testclass which tests validation functionality
  */
-@RunWith(MockitoJUnitRunner.class)
+@SuppressWarnings("deprecation")
 public class ValidationTest {
 
 	private final String emailAddressValid = "aa@bb.com";
 	private final String emailAddressInvalid = "aa2bb.com";
 
-	private final String expirationDateValid = "1125";
+	private final String expirationDateValid = "1129";
 	private final String expirationDateInvalid = "0000";
 
 
@@ -264,6 +262,7 @@ public class ValidationTest {
     }
 
     // Test the Resident ID Number validator
+	@Test
 	public void testRegularValue() {
 		PaymentRequest paymentRequest = new TestPaymentRequest();
 		paymentRequest.setValue("residentIdNumber", "110101202011271168");
@@ -271,6 +270,7 @@ public class ValidationTest {
 		assertTrue(rule.validate(paymentRequest, "residentIdNumber"));
 	}
 
+	@Test
 	public void testValueEndingInX() {
 		PaymentRequest paymentRequest = new TestPaymentRequest();
 		paymentRequest.setValue("residentIdNumber", "11010120201127836X");
@@ -278,6 +278,7 @@ public class ValidationTest {
 		assertTrue(rule.validate(paymentRequest, "residentIdNumber"));
 	}
 
+	@Test
 	public void testValueOfLenght15() {
 		PaymentRequest paymentRequest = new TestPaymentRequest();
 		paymentRequest.setValue("residentIdNumber", "110101202011271");
@@ -285,6 +286,7 @@ public class ValidationTest {
 		assertTrue(rule.validate(paymentRequest, "residentIdNumber"));
 	}
 
+	@Test
 	public void testValueOfLenght16() {
 		PaymentRequest paymentRequest = new TestPaymentRequest();
 		paymentRequest.setValue("residentIdNumber", "1101012020112711");
@@ -292,6 +294,7 @@ public class ValidationTest {
 		assertFalse(rule.validate(paymentRequest, "residentIdNumber"));
 	}
 
+	@Test
 	public void testValueContainingLetterLength15() {
 		PaymentRequest paymentRequest = new TestPaymentRequest();
 		paymentRequest.setValue("residentIdNumber", "1101012a2011271");
@@ -299,6 +302,7 @@ public class ValidationTest {
 		assertFalse(rule.validate(paymentRequest, "residentIdNumber"));
 	}
 
+	@Test
 	public void testValueContainingLetterLength18() {
 		PaymentRequest paymentRequest = new TestPaymentRequest();
 		paymentRequest.setValue("residentIdNumber", "1a0101202011271168");

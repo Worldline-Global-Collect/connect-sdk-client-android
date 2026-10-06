@@ -4,19 +4,16 @@
 
 package com.worldline.connect.sdk.client.android.model.paymentproduct.field;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.worldline.connect.sdk.client.android.formatter.FormatResult;
 import com.worldline.connect.sdk.client.android.helper.GsonHelper;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.junit.MockitoJUnitRunner;
-
-import static org.junit.Assert.assertEquals;
+import org.junit.jupiter.api.Test;
 
 /**
  * Junit Testclass which tests PaymentProductField apply-/removeMask methods with no Mask present
  */
-@RunWith(MockitoJUnitRunner.class)
 public class PaymentProductFieldTest {
 
     private PaymentProductField paymentProductFieldWithoutMask = GsonHelper.fromResourceJson("paymentProductFieldWithoutMask.json", PaymentProductField.class);
@@ -53,28 +50,28 @@ public class PaymentProductFieldTest {
 
     @Test
     public void testMaskingSingleAddedCharacterInclCursorDeprecatedVersion() {
-        FormatResult result = paymentProductFieldWithoutMask.applyMask("123", "12", 2);
+        FormatResult result = paymentProductFieldWithoutMask.applyMask("123", "12", 2, 1, 1);
         assertEquals("123", result.getFormattedResult());
         assertEquals(2, result.getCursorIndex().intValue());
     }
 
     @Test
     public void testMaskingTwoAddedCharactersInclCursorDeprecatedVersion() {
-        FormatResult result = paymentProductFieldWithoutMask.applyMask("123", "1", 1);
+        FormatResult result = paymentProductFieldWithoutMask.applyMask("123", "1", 1, 1, 1);
         assertEquals("123", result.getFormattedResult());
         assertEquals(1, result.getCursorIndex().intValue());
     }
 
     @Test
     public void testMaskingSingleRemovedCharacterInclCursorDeprecatedVersion() {
-        FormatResult result = paymentProductFieldWithoutMask.applyMask("12", "123", 2);
+        FormatResult result = paymentProductFieldWithoutMask.applyMask("12", "123", 2,1 ,1);
         assertEquals("12", result.getFormattedResult());
         assertEquals(2, result.getCursorIndex().intValue());
     }
 
     @Test
     public void testMaskingTwoRemovedCharactersInclCursorDeprecatedVersion() {
-        FormatResult result = paymentProductFieldWithoutMask.applyMask("1", "123", 1);
+        FormatResult result = paymentProductFieldWithoutMask.applyMask("1", "123", 1, 1, 1);
         assertEquals("1", result.getFormattedResult());
         assertEquals(1, result.getCursorIndex().intValue());
     }

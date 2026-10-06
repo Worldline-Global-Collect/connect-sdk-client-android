@@ -4,19 +4,17 @@
 
 package com.worldline.connect.sdk.client.android.masking;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.worldline.connect.sdk.client.android.formatter.StringFormatter;
 import com.worldline.connect.sdk.client.android.formatter.FormatResult;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
 
 /**
  * Junit Testclass which tests masking and unmasking functionality
  */
-@RunWith(MockitoJUnitRunner.class)
 public class MaskTest {
 
 	private final String maskExpiryDate = "{{99}}-{{99}}";
@@ -33,21 +31,21 @@ public class MaskTest {
 	@Test
 	public void testMaskingSingleCharacterInclCursor() {
 		StringFormatter formatter = new StringFormatter();
-		FormatResult maskedValue = formatter.applyMask(maskExpiryDate, maskTestString1, emptyString, 0);
+		FormatResult maskedValue = formatter.applyMask(maskExpiryDate, maskTestString1, emptyString, 0, 2, 2);
 		assertEquals("1", maskedValue.getFormattedResult());
 	}
 
 	@Test
 	public void testMaskingTwoCharactersInclCursor() {
 		StringFormatter formatter = new StringFormatter();
-		FormatResult maskedValue = formatter.applyMask(maskExpiryDate, maskTestString2, emptyString, 1);
+		FormatResult maskedValue = formatter.applyMask(maskExpiryDate, maskTestString2, emptyString, 1, 2, 2);
 		assertEquals("12-", maskedValue.getFormattedResult());
 	}
 
 	@Test
 	public void testInsertCharacterInStringInclCursor() {
 		StringFormatter formatter = new StringFormatter();
-		FormatResult maskedValue = formatter.applyMask(maskExpiryDate, "11-22", maskTestString2, 1);
+		FormatResult maskedValue = formatter.applyMask(maskExpiryDate, "11-22", maskTestString2, 1, 2, 2);
 		assertEquals("11-22", maskedValue.getFormattedResult());
 	}
 

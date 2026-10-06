@@ -9,14 +9,14 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.gson.Gson
 import com.worldline.connect.sdk.client.android.configuration.ConnectSDKConfiguration
 import com.worldline.connect.sdk.client.android.configuration.SessionConfiguration
-import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
+import tech.apter.junit.jupiter.robolectric.RobolectricExtension
 import java.nio.charset.StandardCharsets
 
 @Config(manifest= Config.NONE)
-@RunWith(RobolectricTestRunner::class)
+@ExtendWith(RobolectricExtension::class)
 class MetadataUtilTest {
 
     @Test

@@ -4,7 +4,11 @@
 
 package com.worldline.connect.sdk.client.android.model.validation;
 
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
 
 import java.text.ParseException;
 import java.util.Calendar;
@@ -12,12 +16,9 @@ import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Locale;
 
-import static junit.framework.Assert.assertFalse;
-import static junit.framework.TestCase.assertTrue;
-import static org.junit.Assert.assertEquals;
-
 public class ValidationRuleExpirationDateTest {
 
+    @SuppressWarnings("deprecation")
     private final ValidationRuleExpirationDate testValidationRule = new ValidationRuleExpirationDate();
 
     private final Date simulatedNow = new GregorianCalendar(2018, 8, 24, 5, 53, 33).getTime();
@@ -142,7 +143,7 @@ public class ValidationRuleExpirationDateTest {
 
     @Test
     public void testBuddhistCalendar() throws ParseException {
-        Locale thaiLocale = new Locale("th", "TH");
+        Locale thaiLocale = Locale.of("th", "TH");
         Locale.setDefault(thaiLocale);
 
         // Valid date
@@ -163,7 +164,7 @@ public class ValidationRuleExpirationDateTest {
 
     @Test
     public void testIslamicCalendar() throws ParseException {
-        Locale islamicLocale = new Locale("ar", "SA");
+        Locale islamicLocale = Locale.of("ar", "SA");
         Locale.setDefault(islamicLocale);
 
         // Valid date
@@ -184,7 +185,7 @@ public class ValidationRuleExpirationDateTest {
 
     @Test
     public void testJapaneseCalendar() throws ParseException {
-        Locale japaneseLocale = new Locale("ja", "JP");
+        Locale japaneseLocale = Locale.of("ja", "JP");
         Locale.setDefault(japaneseLocale);
 
         // Valid date
@@ -205,7 +206,7 @@ public class ValidationRuleExpirationDateTest {
 
     @Test
     public void testHebrewCalendar() throws ParseException {
-        Locale hebrewLocale = new Locale("iw", "IL");
+        Locale hebrewLocale = Locale.of("iw", "IL");
         Locale.setDefault(hebrewLocale);
 
         // Valid date
@@ -226,7 +227,7 @@ public class ValidationRuleExpirationDateTest {
 
     @Test
     public void testPersianCalendar() throws ParseException {
-        Locale persianLocale = new Locale("fa", "IR");
+        Locale persianLocale = Locale.of("fa", "IR");
         Locale.setDefault(persianLocale);
 
         // Valid date
@@ -247,7 +248,7 @@ public class ValidationRuleExpirationDateTest {
 
     @Test
     public void testChineseCalendar() throws ParseException {
-        Locale chineseLocale = new Locale("zh", "CN");
+        Locale chineseLocale = Locale.of("zh", "CN");
         Locale.setDefault(chineseLocale);
 
         // Valid date

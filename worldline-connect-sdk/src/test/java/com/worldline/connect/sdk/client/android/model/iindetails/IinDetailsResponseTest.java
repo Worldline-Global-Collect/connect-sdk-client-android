@@ -4,20 +4,17 @@
 
 package com.worldline.connect.sdk.client.android.model.iindetails;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import com.worldline.connect.sdk.client.android.helper.GsonHelper;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.junit.MockitoJUnitRunner;
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
+import org.junit.jupiter.api.Test;
 
 /**
  * Junit Testclass which tests iin details response equality
  */
-@RunWith(MockitoJUnitRunner.class)
 public class IinDetailsResponseTest {
 
     private final IinDetailsResponse fstNormalVisa = GsonHelper.fromResourceJson("normalIINResponseVisa.json", IinDetailsResponse.class);
