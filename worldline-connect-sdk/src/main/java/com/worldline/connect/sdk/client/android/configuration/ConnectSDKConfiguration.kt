@@ -57,12 +57,14 @@ class ConnectSDKConfiguration private constructor(
         )
 
         private fun getValidSdkIdentifier(identifier: String): String {
+            val allowedPrefixes = setOf("FlutterClientSDK", "ReactNativeClientSDK")
+
             val identifierParts = identifier.split("/")
 
             if (identifierParts.size == IDENTIFIER_PARTS_SIZE
-                && identifierParts.first() == "FlutterClientSDK"
+                && identifierParts.first() in allowedPrefixes
                 && identifierParts.last().startsWith("v")) {
-                val versionParts = identifierParts.last().replace("v", "").split(".")
+                val versionParts = identifierParts.last().removePrefix("v").split(".")
 
                 if (versionParts.size == VERSION_PARTS_SIZE && versionParts.all { it.toIntOrNull() != null }) {
                     return identifier
